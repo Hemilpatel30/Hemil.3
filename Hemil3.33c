@@ -1,0 +1,29 @@
+#include <stdio.h>
+#include <math.h>
+
+int main() {
+    int num, square, temp, n_digits = 0, last_digits, temp_num;
+
+    printf("Enter a number: ");
+    scanf("%d", &num);
+
+    // Count digits of the number
+    temp_num = num;
+    if(temp_num == 0) n_digits = 1;  // handle 0
+    while(temp_num != 0) {
+        n_digits++;
+        temp_num /= 10;
+    }
+
+    square = num * num;
+
+    // Extract last n_digits of the square
+    last_digits = square % (int)pow(10, n_digits);
+
+    if(last_digits == num)
+        printf("%d is an Automorphic number.\n", num);
+    else
+        printf("%d is not an Automorphic number.\n", num);
+
+    return 0;
+}

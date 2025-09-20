@@ -1,0 +1,21 @@
+#include <stdio.h>
+
+int main() {
+    int num, sum = 0, digit;
+
+    printf("Enter a number: ");
+    scanf("%d", &num);
+
+    int temp = num;  // store original number
+
+    while(temp != 0) {
+        digit = temp % 10;   // get last digit
+        sum += digit;        // add to sum
+        temp /= 10;          // remove last digit
+    }
+
+    printf("Sum of digits of %d = %d\n", num, sum);
+
+    return 0;
+}
+
